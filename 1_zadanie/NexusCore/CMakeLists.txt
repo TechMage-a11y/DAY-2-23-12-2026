@@ -12,6 +12,7 @@ target_include_directories(nexus_core INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/incl
 # 2. Модуль Infrastructure
 add_library(nexus_infra STATIC
     src/infra/ConsoleLogger.cpp
+    src/infra/FileLogger.cpp
     src/infra/SyncEventBus.cpp
     src/infra/InMemoryDeviceRepo.cpp
 )

@@ -1,5 +1,5 @@
 #include "nexus/app/ServiceContainer.hpp"
-#include "nexus/infra/ConsoleLogger.hpp"
+#include "nexus/infra/FileLogger.hpp"
 #include "nexus/infra/SyncEventBus.hpp"
 #include "nexus/infra/InMemoryDeviceRepo.hpp"
 #include "nexus/services/TelemetryService.hpp"
@@ -18,7 +18,7 @@ int main() {
 
     // 1. Создание контейнера и регистрация инфраструктурных модулей
     app::ServiceContainer container;
-    auto& logger = container.registerSingleton<core::ILogger, infra::ConsoleLogger>();
+    auto& logger = container.registerSingleton<core::ILogger, infra::FileLogger>("nexus.log");
     auto& bus = container.registerSingleton<core::IEventBus, infra::SyncEventBus>();
     auto& repo = container.registerSingleton<core::IDeviceRepository, infra::InMemoryDeviceRepo>();
 

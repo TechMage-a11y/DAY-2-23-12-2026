@@ -8,3 +8,4 @@ out/
 *.pdb
 CMakeCache.txt
 CMakeFiles/
+*.log
