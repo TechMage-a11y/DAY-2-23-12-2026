@@ -5,6 +5,8 @@
 #include "nexus/services/TelemetryService.hpp"
 #include "nexus/plugins/ThresholdAlertPlugin.hpp"
 #include "nexus/plugins/MetricsCollectorPlugin.hpp"
+#include "nexus/infra/ConsoleLogger.hpp"
+#include "nexus/infra/CompositeLogger.hpp"
 
 #ifdef _WIN32
 #include <windows.h>
@@ -19,7 +21,10 @@ int main() {
 
     // 1. Создание контейнера и регистрация инфраструктурных модулей
     app::ServiceContainer container;
-    auto& logger = container.registerSingleton<core::ILogger, infra::FileLogger>("nexus.log");
+    auto& logger = container.registerSingleton<core::ILogger, infra::CompositeLogger>();
+    logger.addLogger(std::make_shared<infra::ConsoleLogger>());
+    logger.addLogger(std::make_shared<infra::FileLogger>("nexus.log"));
+
     auto& bus = container.registerSingleton<core::IEventBus, infra::SyncEventBus>();
     auto& repo = container.registerSingleton<core::IDeviceRepository, infra::InMemoryDeviceRepo>();
 
