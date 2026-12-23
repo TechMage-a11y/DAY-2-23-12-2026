@@ -27,6 +27,7 @@ target_link_libraries(nexus_services PUBLIC nexus_core)
 # 4. Модуль Plugins
 add_library(nexus_plugins STATIC
     src/plugins/ThresholdAlertPlugin.cpp
+    src/plugins/MetricsCollectorPlugin.cpp
 )
 target_link_libraries(nexus_plugins PUBLIC nexus_core)
 

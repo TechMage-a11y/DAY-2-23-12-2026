@@ -4,6 +4,7 @@
 #include "nexus/infra/InMemoryDeviceRepo.hpp"
 #include "nexus/services/TelemetryService.hpp"
 #include "nexus/plugins/ThresholdAlertPlugin.hpp"
+#include "nexus/plugins/MetricsCollectorPlugin.hpp"
 
 #ifdef _WIN32
 #include <windows.h>
@@ -29,6 +30,7 @@ int main() {
 
     // 3. Подключение независимых плагинов
     container.addPlugin(std::make_unique<plugins::ThresholdAlertPlugin>(80.0));
+    container.addPlugin(std::make_unique<plugins::MetricsCollectorPlugin>());
     container.startPlugins();
 
     // 4. Выполнение рабочего сценария приложения
