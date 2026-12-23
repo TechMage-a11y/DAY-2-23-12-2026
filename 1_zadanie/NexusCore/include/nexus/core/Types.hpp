@@ -30,4 +30,9 @@ namespace nexus::core {
         std::string payload;
     };
 
+    struct DeviceCommand {
+        std::string deviceId;
+        std::string commandName;
+        std::string issuedBy;
+    };
 } // namespace nexus::core

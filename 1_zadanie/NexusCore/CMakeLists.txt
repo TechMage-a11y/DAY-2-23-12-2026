@@ -16,11 +16,13 @@ add_library(nexus_infra STATIC
     src/infra/CompositeLogger.cpp
     src/infra/SyncEventBus.cpp
     src/infra/InMemoryDeviceRepo.cpp
+    src/infra/MockCommandDispatcher.cpp
 )
 target_link_libraries(nexus_infra PUBLIC nexus_core)
 
 # 3. Модуль Services (бизнес-логика)
 add_library(nexus_services STATIC
+    src/services/ControlService.cpp
     src/services/TelemetryService.cpp
 )
 target_link_libraries(nexus_services PUBLIC nexus_core)
